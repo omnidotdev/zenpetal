@@ -6,27 +6,32 @@ on:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   release:
-    name: Handle release 🦋
+    uses: omnidotdev/.github/.github/workflows/release.yml@master
+    secrets: inherit
+    with:
+      node-version: "22"
+      # The .npmrc setup-node writes for the registry reads NPM_TOKEN
+      npm-registry-url: "https://registry.npmjs.org"
+      npm-token: true
+      install-command: bun i
+
+  # Checks the released code, as the release job did after publishing
+  checks:
+    name: Type check and Knip 🔍
+    needs: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun i
-      - name: Create release PR or publish package
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          publish: bun release
-          title: "feature(release): version packages"
-          commit: "ci(changesets): version packages"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Type check
         run: bunx tsc --noEmit
-
       - name: Knip
         run: bun knip
