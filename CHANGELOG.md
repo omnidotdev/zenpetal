@@ -1,5 +1,11 @@
 # @omnidev/sigil
 
+## 0.17.0
+
+### Minor Changes
+
+- [#189](https://github.com/omnidotdev/zenpetal/pull/189) [`98b9e4d`](https://github.com/omnidotdev/zenpetal/commit/98b9e4db67179ffc7df60da6209f8f57805da05a) Thanks [@coopbri](https://github.com/coopbri)! - Add Image component wrapping @unpic/react for responsive images with automatic srcset, lazy loading, and CDN optimization
+
 ## 0.16.0
 
 ### Minor Changes
